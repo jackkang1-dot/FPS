@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 // Handles shooting by casting an invisible ray from the camera and checking what it hits.
 public class Weapon : MonoBehaviour
@@ -27,6 +28,8 @@ public class Weapon : MonoBehaviour
     [SerializeField] private GameObject hitEffect;
 
     [SerializeField] float hitEffectLifetime = 0.1f;
+
+    [SerializeField] TextMeshProUGUI ammoText;
 
     // Runs once when the object loads.
     void Awake()
@@ -67,6 +70,8 @@ public class Weapon : MonoBehaviour
     // Runs once per frame.
     void Update()
     {
+        DisplayAmmo();
+
         // WasPressedThisFrame() is true only on the frame the button goes down, so holding it won't repeat fire.
         if (shootAction.WasPressedThisFrame() && Time.time >= nextShotTime)
         {
@@ -78,16 +83,18 @@ public class Weapon : MonoBehaviour
     // Everything that happens when the gun fires.
     void Shoot()
     {
-        ProcessRaycast();
+        if(ammo.GetCurrentAmmo(ammoType) > 0)
+        {
+            ProcessRaycast();
 
-        // TODO:
-        // Muzzle flash effect
-        PlayMuzzleFlash();
+            // Muzzle flash effect
+            PlayMuzzleFlash();
 
+            ammo.ReduceCurrentAmmo(ammoType);
 
+            // Play a "shoot" sound?
+        }
 
-        // Integrate ammo system
-        // Play a "shoot" sound?
     }
 
     // Fires the raycast and reports what it hits.
@@ -135,6 +142,13 @@ public class Weapon : MonoBehaviour
         GameObject impact = Instantiate(hitEffect, hit.point, Quaternion.LookRotation(hit.normal));
 
         Destroy(impact, hitEffectLifetime);
+    }
+
+    private void DisplayAmmo()
+    {
+        int currentAmmo = ammo.GetCurrentAmmo(ammoType);
+
+        ammoText.text = currentAmmo.ToString();
     }
 
 }
