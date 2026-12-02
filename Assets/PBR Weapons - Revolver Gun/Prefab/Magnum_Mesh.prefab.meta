@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: a99effc5e6c90504ab3defc6ad9fa2d4
+timeCreated: 1567098589
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 34637
+  packageName: PBR Weapons - Revolver Gun
+  packageVersion: 2.0
+  assetPath: Assets/PBR Weapons - Revolver Gun/Prefab/Magnum_Mesh.prefab
+  uploadId: 327388

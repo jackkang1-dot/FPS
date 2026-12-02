@@ -1,0 +1,176 @@
+fileFormatVersion: 2
+guid: 9189b6a9f9277784cb17980bcef155b0
+timeCreated: 1566940587
+licenseType: Store
+ModelImporter:
+  serializedVersion: 19
+  fileIDToRecycleName:
+    100000: //RootNode
+    100002: Dummy_Barrel
+    100004: Dummy_Bullet01
+    100006: Dummy_Bullet02
+    100008: Dummy_Bullet03
+    100010: Dummy_Bullet04
+    100012: Dummy_Bullet05
+    100014: Dummy_canon
+    100016: Dummy_Dog
+    100018: Dummy_Extrator
+    100020: Dummy_Fx_Fire
+    100022: Dummy_Fx_Shells
+    100024: Dummy_Root_USP
+    100026: Dummy_Trigger
+    100028: Magnum_Mesh
+    400000: //RootNode
+    400002: Dummy_Barrel
+    400004: Dummy_Bullet01
+    400006: Dummy_Bullet02
+    400008: Dummy_Bullet03
+    400010: Dummy_Bullet04
+    400012: Dummy_Bullet05
+    400014: Dummy_canon
+    400016: Dummy_Dog
+    400018: Dummy_Extrator
+    400020: Dummy_Fx_Fire
+    400022: Dummy_Fx_Shells
+    400024: Dummy_Root_USP
+    400026: Dummy_Trigger
+    400028: Magnum_Mesh
+    4300000: Magnum_Mesh
+    7400000: Anim_Aim_Last_Recoil
+    9500000: //RootNode
+    13700000: Magnum_Mesh
+  materials:
+    importMaterials: 1
+    materialName: 1
+    materialSearch: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Anim_Aim_Last_Recoil
+      takeName: Aim_Last_Recoil
+      firstFrame: 0
+      lastFrame: 20
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask:
+      - path: 
+        weight: 1
+      - path: Dummy_Root_USP
+        weight: 1
+      - path: Dummy_Root_USP/Dummy_canon
+        weight: 1
+      - path: Dummy_Root_USP/Dummy_canon/Dummy_Barrel
+        weight: 1
+      - path: Dummy_Root_USP/Dummy_canon/Dummy_Barrel/Dummy_Extrator
+        weight: 1
+      - path: Dummy_Root_USP/Dummy_canon/Dummy_Barrel/Dummy_Extrator/Dummy_Bullet01
+        weight: 1
+      - path: Dummy_Root_USP/Dummy_canon/Dummy_Barrel/Dummy_Extrator/Dummy_Bullet02
+        weight: 1
+      - path: Dummy_Root_USP/Dummy_canon/Dummy_Barrel/Dummy_Extrator/Dummy_Bullet03
+        weight: 1
+      - path: Dummy_Root_USP/Dummy_canon/Dummy_Barrel/Dummy_Extrator/Dummy_Bullet04
+        weight: 1
+      - path: Dummy_Root_USP/Dummy_canon/Dummy_Barrel/Dummy_Extrator/Dummy_Bullet05
+        weight: 1
+      - path: Dummy_Root_USP/Dummy_canon/Dummy_Fx_Shells
+        weight: 1
+      - path: Dummy_Root_USP/Dummy_Dog
+        weight: 1
+      - path: Dummy_Root_USP/Dummy_Fx_Fire
+        weight: 1
+      - path: Dummy_Root_USP/Dummy_Trigger
+        weight: 1
+      - path: Magnum_Mesh
+        weight: 1
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importBlendShapes: 1
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    serializedVersion: 2
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    rootMotionBoneRotation: {x: 0, y: 0, z: 0, w: 1}
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 2
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 34637
+  packageName: PBR Weapons - Revolver Gun
+  packageVersion: 2.0
+  assetPath: Assets/PBR Weapons - Revolver Gun/Animations/Anim_Aim_Last_Recoil.FBX
+  uploadId: 327388

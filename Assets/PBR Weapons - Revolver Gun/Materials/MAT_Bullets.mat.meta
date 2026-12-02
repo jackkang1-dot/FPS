@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 79410c3d1547bc64c94d209066202876
+timeCreated: 1566996156
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 34637
+  packageName: PBR Weapons - Revolver Gun
+  packageVersion: 2.0
+  assetPath: Assets/PBR Weapons - Revolver Gun/Materials/MAT_Bullets.mat
+  uploadId: 327388
