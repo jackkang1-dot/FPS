@@ -4,5 +4,9 @@ public enum AmmoType
 {
     Bullets,
     Shells,
-    Cells
+    Cells,
+    // Ammo for the S&W 500 Magnum revolver.
+    Magnum500,
+    // Ammo for the .45-70 lever-action rifle.
+    Rifle4570
 }
