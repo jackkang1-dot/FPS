@@ -52,6 +52,13 @@ public static class LevelAudit
         return s;
     }
 
+    static string Count(Component c, string field)
+    {
+        if (c == null) { return "-"; }
+        SerializedProperty p = new SerializedObject(c).FindProperty(field);
+        return p != null && p.isArray ? p.arraySize.ToString() : "?";
+    }
+
     [MenuItem("Tools/Build/Audit Level")]
     static void Audit()
     {
@@ -167,7 +174,31 @@ public static class LevelAudit
             EnemyAttack atk = e.GetComponentInChildren<EnemyAttack>(true);
             string dmg = atk != null ? new SerializedObject(atk).FindProperty("damage").floatValue.ToString() : "NO ATTACK";
             float dist = player != null ? Vector3.Distance(player.transform.position, e.transform.position) : -1;
-            sb.Append("  " + PathOf(e.transform) + " | active " + e.gameObject.activeInHierarchy + " | target " + (target != null ? target.name : "EMPTY") + " | chase " + chase + " | hp " + hp + " | bite " + dmg + " | agent " + (agent != null ? (agent.enabled ? "on" : "OFF") : "MISSING") + " | on NavMesh " + onMesh + path + " | " + dist.ToString("0") + "m from start" + Ground(e.transform.position) + "\n");
+            sb.Append("  " + PathOf(e.transform) + " | active " + e.gameObject.activeInHierarchy + " | target " + (target != null ? target.name : "EMPTY") + " | chase " + chase + " | hp " + hp + " | bite " + dmg + " | agent " + (agent != null ? (agent.enabled ? "on" : "OFF") : "MISSING") + " | on NavMesh " + onMesh + path + " | " + dist.ToString("0") + "m from start" + Ground(e.transform.position) + " | sounds roar/bite/death " + Count(e, "roarSounds") + "/" + Count(atk, "attackSounds") + "/" + Count(h, "deathSounds") + "\n");
+        }
+
+        // Big props (containers, vehicles): do they block the player and the raptors?
+        sb.Append("\nBIG PROPS (containers / vehicles)\n");
+        string[] words = { "conex", "container", "cargo", "shipping", "truck", "car", "jeep", "vehicle", "van", "bus", "humvee", "trailer" };
+        HashSet<Transform> seen = new HashSet<Transform>();
+        foreach (Renderer r in All<Renderer>())
+        {
+            GameObject rootGo = PrefabUtility.GetOutermostPrefabInstanceRoot(r.gameObject);
+            Transform top = rootGo != null ? rootGo.transform : r.transform;
+            if (top.GetComponentInChildren<EnemyScript>(true) != null) { continue; }
+            string low = top.name.ToLower();
+            bool match = false;
+            foreach (string wd in words) { if (low.Contains(wd)) { match = true; } }
+            if (!match || seen.Contains(top) || !top.gameObject.activeInHierarchy) { continue; }
+            seen.Add(top);
+            Bounds b = new Bounds(top.position, Vector3.zero);
+            bool firstB = true;
+            foreach (Renderer rr in top.GetComponentsInChildren<Renderer>()) { if (firstB) { b = rr.bounds; firstB = false; } else { b.Encapsulate(rr.bounds); } }
+            int solid = 0;
+            foreach (Collider c in top.GetComponentsInChildren<Collider>()) { if (!c.isTrigger && c.enabled) { solid++; } }
+            NavMeshHit under;
+            bool walkThrough = NavMesh.SamplePosition(new Vector3(b.center.x, b.min.y + 0.2f, b.center.z), out under, 0.6f, NavMesh.AllAreas) && under.position.y < b.min.y + 1f;
+            sb.Append("  " + PathOf(top) + " | size " + b.size.x.ToString("0.0") + "x" + b.size.y.ToString("0.0") + "x" + b.size.z.ToString("0.0") + " | solid colliders " + solid + (solid == 0 ? " <-- PLAYER WALKS THROUGH" : "") + (walkThrough ? " | NAVMESH UNDER IT (raptors walk through, rebake)" : "") + "\n");
         }
 
         // Objectives
