@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: ce7174a1b16bf4f419304b231b124b73
+timeCreated: 1529683697
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 117350
+  packageName: 3D LowPoly Jeep
+  packageVersion: 1.0
+  assetPath: Assets/3D LowPoly Jeep/texture/Materials/Jeep03.mat
+  uploadId: 252467

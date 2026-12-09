@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: fc76bfa5d72b6e0458dc74ada5e7bd05
+timeCreated: 1529683603
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 117350
+  packageName: 3D LowPoly Jeep
+  packageVersion: 1.0
+  assetPath: Assets/3D LowPoly Jeep/prefabs/3d Jeep_01.prefab
+  uploadId: 252467

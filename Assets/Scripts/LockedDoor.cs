@@ -16,6 +16,8 @@ public class LockedDoor : MonoBehaviour
     // Optional sounds for unlocking and for trying the door without the key.
     [SerializeField] AudioClip unlockSound;
     [SerializeField] AudioClip lockedSound;
+    // Which objective on the list this reveals (0 is the first one).
+    [SerializeField] int objectiveNumber = 2;
 
     // Which way the door faces when it's fully open.
     private Quaternion openRotation;
@@ -60,6 +62,10 @@ public class LockedDoor : MonoBehaviour
         else
         {
             ShowMessage("It's locked. The head custodian must have a key.");
+
+            // Add "Find the head custodian's key" to the objective list.
+            ObjectiveTracker objectives = FindAnyObjectByType<ObjectiveTracker>();
+            if (objectives != null) { objectives.RevealObjective(objectiveNumber); }
 
             if (lockedSound != null)
             {

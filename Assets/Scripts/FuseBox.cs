@@ -13,6 +13,8 @@ public class FuseBox : MonoBehaviour
     [SerializeField] TextMeshProUGUI messageText;
     // Optional sound that plays when the fuse goes in.
     [SerializeField] AudioClip fuseSound;
+    // Which objective on the list this crosses off (0 is the first one).
+    [SerializeField] int objectiveNumber = 1;
 
     // True once the fuse is in, so it can only be installed once.
     private bool isFuseInstalled = false;
@@ -62,6 +64,10 @@ public class FuseBox : MonoBehaviour
     {
         isFuseInstalled = true;
         ShowMessage("Fuse installed. Restart the generator.");
+
+        // Cross "Install the fuse in the fuse box" off the objective list.
+        ObjectiveTracker objectives = FindAnyObjectByType<ObjectiveTracker>();
+        if (objectives != null) { objectives.CompleteObjective(objectiveNumber); }
 
         SetLights(fuseLights, true);
 

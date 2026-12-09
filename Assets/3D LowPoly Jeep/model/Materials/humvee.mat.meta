@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 208f0a1a23dc6e545977aa82c41063c2
+timeCreated: 1529683462
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 117350
+  packageName: 3D LowPoly Jeep
+  packageVersion: 1.0
+  assetPath: Assets/3D LowPoly Jeep/model/Materials/humvee.mat
+  uploadId: 252467

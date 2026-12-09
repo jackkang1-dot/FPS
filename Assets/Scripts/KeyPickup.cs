@@ -6,6 +6,8 @@ public class KeyPickup : MonoBehaviour
 {
     // Optional sound that plays when the key is picked up.
     [SerializeField] AudioClip pickupSound;
+    // Which objective on the list this crosses off (0 is the first one).
+    [SerializeField] int objectiveNumber = 2;
 
     // Runs when something walks into the trigger.
     private void OnTriggerEnter(Collider other)
@@ -15,6 +17,10 @@ public class KeyPickup : MonoBehaviour
         if (inventory == null) { return; }
 
         inventory.PickUpKey();
+
+        // Cross "Find the head custodian's key" off the objective list.
+        ObjectiveTracker objectives = FindAnyObjectByType<ObjectiveTracker>();
+        if (objectives != null) { objectives.CompleteObjective(objectiveNumber); }
 
         // PlayClipAtPoint keeps playing even after the key is destroyed.
         if (pickupSound != null)

@@ -16,6 +16,8 @@ public class Generator : MonoBehaviour
     [SerializeField] TextMeshProUGUI messageText;
     // Optional Audio Source on the generator for its running hum. Turn on Loop, turn off Play On Awake.
     [SerializeField] AudioSource generatorSound;
+    // Which objective on the list this crosses off (0 is the first one).
+    [SerializeField] int objectiveNumber = 3;
 
     // True once the generator is running.
     private bool isRunning = false;
@@ -63,6 +65,10 @@ public class Generator : MonoBehaviour
     {
         isRunning = true;
         ShowMessage("Power restored. Head to the control tower.");
+
+        // Cross "Restart the generator" off the objective list.
+        ObjectiveTracker objectives = FindAnyObjectByType<ObjectiveTracker>();
+        if (objectives != null) { objectives.CompleteObjective(objectiveNumber); }
 
         SetLights(powerLights, true);
         SetLights(emergencyLights, false);
