@@ -7,6 +7,9 @@ public class EnemyAttack : MonoBehaviour
 
     [SerializeField] float damage = 40f;
 
+    // Screeches played each time the raptor bites.
+    [SerializeField] AudioClip[] attackSounds;
+
     void Start()
     {
         target = FindAnyObjectByType<PlayerHealth>();
@@ -23,5 +26,7 @@ public class EnemyAttack : MonoBehaviour
         target.TakeDamage(damage);
 
         target.GetComponent<DisplayDamage>().ShowDamageImpact();
+
+        SoundPlayer.PlayAt(attackSounds, transform.position);
     }
 }

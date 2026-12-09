@@ -15,6 +15,10 @@ public class FuseBox : MonoBehaviour
     [SerializeField] AudioClip fuseSound;
     // Which objective on the list this crosses off (0 is the first one).
     [SerializeField] int objectiveNumber = 1;
+    // A hidden raptor that charges the player the moment the fuse goes in. It starts switched off.
+    [SerializeField] GameObject ambushRaptor;
+    // Where that raptor appears (an empty object by the hole in the fence).
+    [SerializeField] Transform ambushSpawnPoint;
 
     // True once the fuse is in, so it can only be installed once.
     private bool isFuseInstalled = false;
@@ -44,7 +48,7 @@ public class FuseBox : MonoBehaviour
         if (inventory.HasFuse())
         {
             inventory.UseFuse();
-            InstallFuse();
+            InstallFuse(other.transform);
         }
         else
         {
@@ -59,8 +63,8 @@ public class FuseBox : MonoBehaviour
         ShowMessage("");
     }
 
-    // Everything that happens when the fuse goes in.
-    private void InstallFuse()
+    // Everything that happens when the fuse goes in. "player" is whoever walked up with the fuse.
+    private void InstallFuse(Transform player)
     {
         isFuseInstalled = true;
         ShowMessage("Fuse installed. Restart the generator.");
@@ -75,6 +79,26 @@ public class FuseBox : MonoBehaviour
         {
             AudioSource.PlayClipAtPoint(fuseSound, transform.position);
         }
+
+        SpringAmbush(player);
+    }
+
+    // Moves the hidden raptor to its spawn point, switches it on, and sends it after the player.
+    private void SpringAmbush(Transform player)
+    {
+        if (ambushRaptor == null || ambushSpawnPoint == null) { return; }
+
+        // Put it at the spawn point facing the player, then switch it on.
+        ambushRaptor.transform.position = ambushSpawnPoint.position;
+        Vector3 toPlayer = player.position - ambushSpawnPoint.position;
+        toPlayer.y = 0f;
+        if (toPlayer.sqrMagnitude > 0.01f) { ambushRaptor.transform.rotation = Quaternion.LookRotation(toPlayer); }
+        ambushRaptor.SetActive(true);
+
+        // OnDamageTaken() is what makes a raptor chase you when it gets shot.
+        // Calling it here makes this one charge right away.
+        EnemyScript raptor = ambushRaptor.GetComponent<EnemyScript>();
+        if (raptor != null) { raptor.OnDamageTaken(); }
     }
 
     // Turns a whole group of lights on or off.

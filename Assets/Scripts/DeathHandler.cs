@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using StarterAssets;
 
 // Shows the Game Over screen when the player dies. It goes on the Player, next to PlayerHealth.
 public class DeathHandler : MonoBehaviour
@@ -11,6 +12,9 @@ public class DeathHandler : MonoBehaviour
     void Start()
     {
         gameOverCanvas.enabled = false;
+
+        // Turn sound back on whenever the level loads. HandleDeath() pauses it, and it stays paused between Scenes.
+        AudioListener.pause = false;
     }
 
     // Called by PlayerHealth when the player's hit points reach zero.
@@ -20,6 +24,9 @@ public class DeathHandler : MonoBehaviour
 
         // Freeze the game so the raptors stop moving.
         Time.timeScale = 0;
+
+        // Time.timeScale doesn't stop sounds, so pause every sound in the game too.
+        AudioListener.pause = true;
 
         // Turn off the gun so clicking the buttons doesn't fire it.
         Weapon weapon = GetComponentInChildren<Weapon>();
@@ -31,6 +38,11 @@ public class DeathHandler : MonoBehaviour
         // Unlock and show the mouse so the player can click the buttons.
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        // From the Week 17 handout: stop the camera from turning behind the Game Over screen,
+        // and keep the controller from locking the mouse again if the player switches windows and back.
+        GetComponent<FirstPersonController>().enabled = false;
+        GetComponent<StarterAssetsInputs>().cursorLocked = false;
     }
 
     // Hook this to a Restart button's On Click ().
@@ -38,6 +50,7 @@ public class DeathHandler : MonoBehaviour
     public void ReloadLevel()
     {
         Time.timeScale = 1;
+        AudioListener.pause = false;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);

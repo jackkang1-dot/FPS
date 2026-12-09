@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using StarterAssets;
 
 // Pauses the game when the player presses Escape, and shows a menu to resume, go back to the main menu, or quit.
 // It goes on the Player, next to DeathHandler.
@@ -19,6 +20,10 @@ public class PauseMenu : MonoBehaviour
     Weapon pausedWeapon;
     // Turned off while paused so the number keys and scroll wheel can't switch guns.
     WeaponSwitcher weaponSwitcher;
+    // Turned off while paused so the camera can't turn behind the pause menu.
+    FirstPersonController fpsController;
+    // Told not to re-lock the mouse while paused, even if the player switches windows and back.
+    StarterAssetsInputs starterInputs;
 
     // Runs once when the object loads.
     void Awake()
@@ -51,6 +56,8 @@ public class PauseMenu : MonoBehaviour
     {
         pauseCanvas.enabled = false;
         weaponSwitcher = GetComponentInChildren<WeaponSwitcher>();
+        fpsController = GetComponent<FirstPersonController>();
+        starterInputs = GetComponent<StarterAssetsInputs>();
     }
 
     // Runs once per frame.
@@ -78,6 +85,13 @@ public class PauseMenu : MonoBehaviour
         // Freeze the game so the raptors stop moving.
         Time.timeScale = 0;
 
+        // Time.timeScale doesn't stop sounds, so pause every sound in the game too.
+        AudioListener.pause = true;
+
+        // Stop the camera from turning while the menu is open.
+        if (fpsController != null) { fpsController.enabled = false; }
+        if (starterInputs != null) { starterInputs.cursorLocked = false; }
+
         // Turn off the gun so clicking the buttons doesn't fire it.
         pausedWeapon = GetComponentInChildren<Weapon>();
         if (pausedWeapon != null) { pausedWeapon.enabled = false; }
@@ -94,6 +108,11 @@ public class PauseMenu : MonoBehaviour
         isPaused = false;
         pauseCanvas.enabled = false;
         Time.timeScale = 1;
+        AudioListener.pause = false;
+
+        // Let the camera turn again.
+        if (fpsController != null) { fpsController.enabled = true; }
+        if (starterInputs != null) { starterInputs.cursorLocked = true; }
 
         // Turn the gun and weapon switching back on.
         if (pausedWeapon != null) { pausedWeapon.enabled = true; }
@@ -108,6 +127,7 @@ public class PauseMenu : MonoBehaviour
     public void LoadMainMenu()
     {
         Time.timeScale = 1;
+        AudioListener.pause = false;
         SceneManager.LoadScene(mainMenuBuildIndex);
     }
 

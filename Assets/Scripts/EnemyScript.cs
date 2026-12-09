@@ -11,6 +11,9 @@ public class EnemyScript : MonoBehaviour
 
     [SerializeField] float turnSpeed = 5.0f;
 
+    // Roars played the first time this raptor notices the player (or gets shot).
+    [SerializeField] AudioClip[] roarSounds;
+
     float distanceToTarget = Mathf.Infinity;
 
     private bool isProvoked = false;
@@ -51,6 +54,7 @@ public class EnemyScript : MonoBehaviour
         else if (distanceToTarget <= chaseRange)
         {
                 isProvoked = true;
+                SoundPlayer.PlayAt(roarSounds, transform.position);
            }
         }
 
@@ -101,6 +105,11 @@ public class EnemyScript : MonoBehaviour
 
         public void OnDamageTaken()
         {
+            // Roar if this is the first time it noticed the player.
+            if (!isProvoked)
+            {
+                SoundPlayer.PlayAt(roarSounds, transform.position);
+            }
             isProvoked = true;
         }
 

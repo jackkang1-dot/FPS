@@ -31,6 +31,14 @@ public class Weapon : MonoBehaviour
 
     [SerializeField] TextMeshProUGUI ammoText;
 
+    // Gunshot sounds. One is picked at random each shot so they don't all sound the same.
+    [SerializeField] AudioClip[] shootSounds;
+
+    // Lever-action only: the sound of working the lever after each shot. Leave it empty on guns that don't need it.
+    [SerializeField] AudioClip[] cycleSounds;
+    // How long after the shot the lever sound starts, in seconds.
+    [SerializeField] float cycleDelay = 0.4f;
+
     // Runs once when the object loads.
     void Awake()
     {
@@ -72,6 +80,13 @@ public class Weapon : MonoBehaviour
     {
         DisplayAmmo();
 
+        // Week 17 challenge: Time.timeScale = 0 doesn't stop Update() or input, so the gun checks it here.
+        // No shooting while the game is frozen (paused, dead, or level complete).
+        if (Time.timeScale == 0)
+        {
+            return;
+        }
+
         // WasPressedThisFrame() is true only on the frame the button goes down, so holding it won't repeat fire.
         if (shootAction.WasPressedThisFrame() && Time.time >= nextShotTime)
         {
@@ -92,7 +107,12 @@ public class Weapon : MonoBehaviour
 
             ammo.ReduceCurrentAmmo(ammoType);
 
-            // Play a "shoot" sound?
+            // Play a "shoot" sound, at the camera where the player hears it.
+            SoundPlayer.PlayAt(shootSounds, FPCamera.transform.position);
+
+            // Work the lever a moment after the shot. Invoke runs a method after a delay (in seconds).
+            // Guns with no cycle sounds just stay quiet here.
+            Invoke("PlayCycleSound", cycleDelay);
         }
 
     }
@@ -130,6 +150,12 @@ public class Weapon : MonoBehaviour
     
 
 
+    }
+
+    // Plays the lever sound. Called by the Invoke in Shoot(), cycleDelay seconds after the shot.
+    void PlayCycleSound()
+    {
+        SoundPlayer.PlayAt(cycleSounds, FPCamera.transform.position);
     }
 
     private void PlayMuzzleFlash()

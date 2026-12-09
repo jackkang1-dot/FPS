@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using StarterAssets;
 
 // Ends the level at the control tower's gate controls, once the generator is running.
 // Goes on the controls (or an empty object next to them) with a Box Collider that has Is Trigger checked.
@@ -28,6 +29,10 @@ public class LevelComplete : MonoBehaviour
         if (generator != null && !generator.IsRunning())
         {
             ShowMessage("The controls have no power.");
+
+            // Now the player knows the power is out, so show the objective list.
+            ObjectiveTracker objectives = FindAnyObjectByType<ObjectiveTracker>();
+            if (objectives != null) { objectives.RevealList(); }
             return;
         }
 
@@ -37,9 +42,21 @@ public class LevelComplete : MonoBehaviour
         // Freeze the game so the raptors stop moving.
         Time.timeScale = 0;
 
+        // Time.timeScale doesn't stop sounds, so pause every sound in the game too.
+        AudioListener.pause = true;
+
         // Unlock and show the mouse so the player can click the buttons.
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        // "other" is the player. Turn off its gun and camera turning, and keep the mouse unlocked,
+        // the same way DeathHandler does for the Game Over screen.
+        Weapon weapon = other.GetComponentInChildren<Weapon>();
+        if (weapon != null) { weapon.enabled = false; }
+        FirstPersonController fpsController = other.GetComponent<FirstPersonController>();
+        if (fpsController != null) { fpsController.enabled = false; }
+        StarterAssetsInputs starterInputs = other.GetComponent<StarterAssetsInputs>();
+        if (starterInputs != null) { starterInputs.cursorLocked = false; }
     }
 
     // Runs when something walks back out of the trigger. Clears the message.
@@ -54,6 +71,7 @@ public class LevelComplete : MonoBehaviour
     public void ReloadLevel()
     {
         Time.timeScale = 1;
+        AudioListener.pause = false;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);

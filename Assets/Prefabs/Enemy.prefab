@@ -96,6 +96,11 @@ MonoBehaviour:
   target: {fileID: 0}
   chaseRange: 20
   turnSpeed: 5
+  roarSounds:
+  - {fileID: 8300000, guid: 45ee50b23bd6b1a479571694c2b8b723, type: 3}
+  - {fileID: 8300000, guid: 067e3145c4179a4489f66f2ed8ae7d6b, type: 3}
+  - {fileID: 8300000, guid: fb2e0fa0929fab741adcadca5df7c047, type: 3}
+  - {fileID: 8300000, guid: 85e806ed8d23b7849ba2529a911fb786, type: 3}
 --- !u!114 &3209487658207446272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -110,6 +115,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   hitPoints: 100
   isDead: 0
+  deathSounds:
+  - {fileID: 8300000, guid: 399d4fa3cddfd664cb117049933b2554, type: 3}
+  - {fileID: 8300000, guid: 655ae2339de0ea14c8adefdcb28e2ffa, type: 3}
 --- !u!1001 &2410148325442918510
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -122,6 +130,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Raptor_Animated_FBX_5K_Orange
       objectReference: {fileID: 0}
+    - target: {fileID: 6094180634935196397, guid: c9b8ae142009fd946b5989db9c2985ba, type: 3}
+      propertyPath: attackSounds.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6094180634935196397, guid: c9b8ae142009fd946b5989db9c2985ba, type: 3}
+      propertyPath: 'attackSounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: cbf8fd803dbaba247a83b8a55b9dda44, type: 3}
+    - target: {fileID: 6094180634935196397, guid: c9b8ae142009fd946b5989db9c2985ba, type: 3}
+      propertyPath: 'attackSounds.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: b784295d6bcb6ab4bb20714dc9cb2626, type: 3}
     - target: {fileID: 8795244037842768830, guid: c9b8ae142009fd946b5989db9c2985ba, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.75

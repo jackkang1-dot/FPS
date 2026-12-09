@@ -8,6 +8,8 @@ public class EnemyHealth : MonoBehaviour
 
     // True once the enemy has died. Other scripts check it through IsDead().
     public bool isDead = false;
+    // Death cries played when the enemy dies.
+    [SerializeField] AudioClip[] deathSounds;
     // The enemy's collider, which gets turned off when the enemy dies.
     Collider enemyColl;
 
@@ -52,5 +54,7 @@ public class EnemyHealth : MonoBehaviour
         enemyColl.enabled = false;
 
         GetComponentInChildren<Animator>().SetTrigger("die");
+
+        SoundPlayer.PlayAt(deathSounds, transform.position);
     }
 }

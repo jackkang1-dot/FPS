@@ -12,6 +12,8 @@ public class RoarTrigger : MonoBehaviour
     [SerializeField] float shakeDuration = 2.5f;
     // How hard the camera shakes. Raise it if the shake is too subtle.
     [SerializeField] float shakeStrength = 0.08f;
+    // The roar waits until this generator is running. Leave it empty to roar any time.
+    [SerializeField] Generator generator;
 
     // True once the roar has played, so it only happens once.
     private bool hasRoared = false;
@@ -27,6 +29,9 @@ public class RoarTrigger : MonoBehaviour
 
         // Only the player has a PlayerInventory, so anything else is ignored.
         if (other.GetComponent<PlayerInventory>() == null) { return; }
+
+        // Nothing happens until the generator has been restarted.
+        if (generator != null && !generator.IsRunning()) { return; }
 
         hasRoared = true;
 
